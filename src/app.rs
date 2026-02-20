@@ -1259,7 +1259,7 @@ impl App {
             }
             DeviceUpdate::DisconnectedEvent(disconnected_id) => {
                 self.error_message = Some(ErrorPopup::Intermittent(
-                    "Disconnected from device!".to_string(),
+                    "Disconnected from device! Did you move too far away?".to_string(),
                 ));
                 if (self.view == AppView::HeartRateView || self.is_idle_on_ble_selection())
                     && disconnected_id == self.get_selected_device().unwrap().id
